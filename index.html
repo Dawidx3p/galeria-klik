@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Galeria Klik — cyfrowa galeria marek, produktów i kultury.">
+  <title>Galeria Klik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="product-composition.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="wordmark" data-action="home" aria-label="Wróć do początku">GALERIA <b>KLIK</b></button>
+    <div class="floor-indicator" aria-live="polite"><b id="floorNumber">01</b><i></i><span id="floorName">STYL</span></div>
+    <button class="menu-button" data-action="menu" aria-label="Otwórz lub zamknij mapę" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="view active" id="galleryView" aria-label="Galeria sklepów">
+      <nav class="wayfinder" aria-label="Kierunki poruszania się po galerii">
+        <button data-action="previous-floor" aria-label="Poprzednie piętro"><b>← <span id="previousFloor">03</span></b><small id="previousFloorName">PRZESTRZEŃ</small></button>
+        <button class="wayfinder-down" data-action="scroll-down" aria-label="Przewiń do kolejnego sklepu"><b>↓</b><small>ODKRYWAJ</small></button>
+        <button data-action="next-floor" aria-label="Następne piętro"><b><span id="nextFloor">02</span> →</b><small id="nextFloorName">RUCH</small></button>
+      </nav>
+      <div class="floor-track" id="floorTrack"></div>
+    </section>
+
+    <section class="view brand-view" id="brandView" aria-label="Przestrzeń marki">
+      <button class="floating-back" data-action="back">← GALERIA</button>
+      <div id="brandContent"></div>
+    </section>
+
+    <section class="view product-view" id="productView" aria-label="Szczegóły produktu">
+      <button class="floating-close" data-action="close-product" aria-label="Zamknij produkt">×</button>
+      <div id="productContent"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Nawigacja galerii">
+    <button class="nav-side" data-action="search" aria-label="Szukaj"><span class="nav-search-icon" aria-hidden="true"></span><b>Szukaj</b></button>
+    <button class="nav-map" data-action="floors"><span><strong id="navFloorNumber">01</strong><small>/ 03</small></span><b>Mapa galerii</b></button>
+    <button class="nav-side" data-action="favorites" aria-label="Zapisane"><span class="nav-heart" aria-hidden="true">♡</span><b>Zapisane</b></button>
+  </nav>
+
+  <aside class="sheet" id="sheet" aria-hidden="true">
+    <button class="sheet-close" data-action="close-sheet" aria-label="Zamknij">×</button>
+    <div id="sheetContent"></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
