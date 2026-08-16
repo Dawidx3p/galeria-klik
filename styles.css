@@ -55,26 +55,27 @@ button { cursor: pointer; }
 .view.active { display: block; }
 #galleryView { overflow: hidden; background: var(--canvas); }
 .floor-track { display: flex; width: 300%; align-items: flex-start; transition: transform .55s cubic-bezier(.65,0,.25,1); }
-.floor { width: 33.333%; padding: 138px 10px 88px; background: var(--canvas); }
-.floor-heading { height: 64px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; }
+.floor { width: 33.333%; padding: 138px 10px 100px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; align-content: start; background: var(--canvas); }
+.floor-heading { grid-column: 1 / -1; height: 64px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; }
 .floor-heading span { font-size: 20px; font-weight: 500; letter-spacing: -.035em; }
 .floor-heading p { margin: 0; color: var(--muted); font-size: 10px; letter-spacing: .06em; }
 
 .store-card {
   position: relative; isolation: isolate; display: flex; overflow: hidden;
-  width: 100%; height: clamp(185px, 28svh, 260px); margin-bottom: 10px; padding: 0;
+  width: 100%; height: clamp(160px, 23svh, 210px); margin: 0; padding: 0;
   border: 0; border-radius: 16px; color: #fff; text-align: left;
   background: #ccc var(--banner) center/cover no-repeat;
 }
-.store-card.large { height: clamp(370px, 56svh, 520px); }
+.store-card.large { grid-column: span 2; height: clamp(220px,34svh,310px); }
 .store-card::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--banner) center/cover no-repeat; transition: transform .8s ease; }
 .store-card:hover::before, .store-card:focus-visible::before { transform: scale(1.018); }
 .store-card::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); }
 .store-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2), transparent 45%, rgba(0,0,0,.58)); }
 .store-meta { position: absolute; top: 14px; left: 15px; right: 15px; display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .05em; }
 .store-title { position: absolute; left: 15px; right: 15px; bottom: 46px; }
-.store-title h2 { margin: 0; font-size: clamp(30px, 9vw, 44px); line-height: .96; font-weight: 500; letter-spacing: -.055em; }
+.store-title h2 { margin: 0; font-size: clamp(23px,7vw,36px); line-height: .96; font-weight: 500; letter-spacing: -.055em; }
 .store-title p { margin: 5px 0 0; max-width: 250px; font-size: 11px; line-height: 1.35; }
+.store-card:not(.large) .store-title p { display: none; }
 .store-enter { position: absolute; left: 15px; right: 15px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.35); font-size: 9px; letter-spacing: .04em; }
 .store-enter b { font-size: 17px; font-weight: 400; }
 .store-card.large .store-meta { top: 18px; left: 18px; right: 18px; }
@@ -174,16 +175,13 @@ button { cursor: pointer; }
   .bottom-nav.hidden { transform: translate(-50%,110px); }
   main { width: 100%; margin: 0; box-shadow: none; }
 
-  .floor {
-    height: 100svh; min-height: 680px; padding: 144px 18px 94px;
-    display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: 56px 1fr 1fr; gap: 10px;
-  }
-  .floor-heading { grid-column: 1 / -1; height: auto; padding: 0 6px; }
-  .store-card { height: auto; min-height: 0; margin: 0; }
-  .store-card.large { grid-row: 2 / 4; height: auto; min-height: 0; }
-  .store-card:not(.large) { grid-column: 2; }
-  .store-card .store-title h2 { font-size: clamp(30px,4vw,48px); }
-  .store-card.large .store-title h2 { font-size: clamp(52px,7vw,82px); }
+  .floor { min-height: 100svh; padding: 144px 18px 106px; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+  .floor-heading { grid-column: 1 / -1; height: 56px; padding: 0 6px; }
+  .store-card { height: clamp(190px,25vw,270px); min-height: 0; margin: 0; }
+  .store-card.large { grid-column: span 2; height: clamp(190px,25vw,270px); }
+  .store-card .store-title h2 { font-size: clamp(25px,3.4vw,42px); }
+  .store-card.large .store-title h2 { font-size: clamp(32px,5vw,58px); }
+  .store-card:not(.large) .store-title p { display: block; }
 
   .brand-hero { height: clamp(460px,54svh,620px); min-height: 0; padding-inline: 38px; background-position: center 38%; }
   .brand-hero::before { left: 38px; right: 38px; }
@@ -206,13 +204,15 @@ button { cursor: pointer; }
 @media (min-width: 1100px) {
   .topbar { padding-inline: 40px; }
   .wayfinder { width: 680px; }
-  .floor { padding: 144px 32px 94px; grid-template-columns: 1.65fr 1fr; gap: 12px; }
+  .floor { padding: 144px 32px 106px; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
+  .floor-heading { height: 48px; }
+  .store-card, .store-card.large { height: clamp(210px,20vw,300px); }
   .store-card { border-radius: 20px; }
   .store-title { left: 22px; right: 22px; }.store-enter { left: 22px; right: 22px; }
   .store-card.large .store-title { left: 28px; right: 28px; bottom: 66px; }
   .store-card.large .store-enter { left: 28px; right: 28px; bottom: 20px; }
-  .store-card.large .store-title h2 { font-size: clamp(72px,8vw,118px); }
-  .store-card.large .store-title p { font-size: 17px; }
+  .store-card.large .store-title h2 { font-size: clamp(42px,5vw,68px); }
+  .store-card.large .store-title p { font-size: 14px; }
 
   #brandContent { height: 100svh; min-height: 700px; display: grid; grid-template-columns: minmax(420px,.82fr) minmax(620px,1.18fr); overflow: hidden; }
   #brandContent .brand-hero { height: 100svh; min-height: 700px; padding: 34px 36px; background-position: center; }

@@ -1,7 +1,7 @@
 const floors = [
-  { number: '01', name: 'STYL', subtitle: 'MODA / BEAUTY / OBUWIE', stores: ['north', 'luma', 'aera'] },
-  { number: '02', name: 'RUCH', subtitle: 'SPORT / TECH / AUDIO', stores: ['runn', 'volt', 'sono'] },
-  { number: '03', name: 'PRZESTRZEŃ', subtitle: 'DOM / ŚWIATŁO / SZTUKA', stores: ['forma', 'glow', 'soft-objects'] }
+  { number: '01', name: 'STYL', subtitle: '10 MAREK / MODA / BEAUTY', stores: ['north', 'luma', 'aera', 'morrow', 'veya', 'nude-lab', 'atelier-17', 'mono', 'sillage', 'kin'] },
+  { number: '02', name: 'RUCH', subtitle: '10 MAREK / SPORT / TECH', stores: ['runn', 'volt', 'sono', 'stride', 'orbit', 'pulse', 'kinetic', 'field', 'core', 'neon'] },
+  { number: '03', name: 'PRZESTRZEŃ', subtitle: '10 MAREK / DOM / SZTUKA', stores: ['forma', 'glow', 'soft-objects', 'still', 'clay', 'moss', 'frame', 'grain', 'habit', 'noon'] }
 ];
 
 const stores = {
@@ -39,6 +39,38 @@ const stores = {
   glow: { name: 'GLOW', category: 'LIGHTING', size: 'small', banner: 'assets/banners/glow.png', line: 'Shape the atmosphere.', accent: '#6757ff', tone: 'dark', products: demoProducts(['HALO 02', 'COLOR BLOCK', 'LINE 120'], ['690 PLN', '540 PLN', '980 PLN']) },
   'soft-objects': { name: 'SOFT OBJECTS', category: 'EXHIBITION', size: 'small', banner: 'assets/banners/soft-objects.png', line: 'Digital forms that almost remember touch.', accent: '#ff651f', tone: 'dark', exhibition: true, products: demoProducts(['FORM NO. 12', 'SYNTHETIC MEMORY', 'FOLDED LIGHT'], ['2026', '2026', '2025']) }
 };
+
+const crowdStores = [
+  ['morrow', 'MORROW', 'TAILORING', 'Quiet structure for every day.', 'north.png', '#e8ff45'],
+  ['veya', 'VEYA', 'ACCESSORIES', 'Small objects, strong gestures.', 'aera.png', '#ff7657'],
+  ['nude-lab', 'NUDE LAB', 'SKINCARE', 'Essential formulas. Nothing more.', 'luma.png', '#e0b894'],
+  ['atelier-17', 'ATELIER 17', 'FASHION', 'Limited forms made locally.', 'forma.png', '#8ea7ff'],
+  ['mono', 'MONO', 'EYEWEAR', 'One line. Many perspectives.', 'volt.png', '#f1efdf'],
+  ['sillage', 'SILLAGE', 'FRAGRANCE', 'A memory left in the air.', 'luma.png', '#c993ff'],
+  ['kin', 'KIN', 'JEWELLERY', 'Objects kept close.', 'glow.png', '#ffe168'],
+  ['stride', 'STRIDE', 'RUNNING', 'Built for the next kilometre.', 'runn.png', '#caff28'],
+  ['orbit', 'ORBIT', 'WEARABLES', 'Technology moving with you.', 'volt.png', '#6fe7ff'],
+  ['pulse', 'PULSE', 'FITNESS', 'Find your natural rhythm.', 'sono.png', '#ff5d45'],
+  ['kinetic', 'KINETIC', 'CYCLING', 'City speed, precise control.', 'runn.png', '#ffe234'],
+  ['field', 'FIELD', 'OUTDOOR', 'Equipment for open space.', 'north.png', '#90db72'],
+  ['core', 'CORE', 'TRAINING', 'Only what performance needs.', 'aera.png', '#ff904f'],
+  ['neon', 'NEON', 'GAMING', 'Play beyond the frame.', 'glow.png', '#d26bff'],
+  ['still', 'STILL', 'FURNITURE', 'Room for slower moments.', 'forma.png', '#c9aa8b'],
+  ['clay', 'CLAY', 'CERAMICS', 'Made by hand, used every day.', 'luma.png', '#d6815b'],
+  ['moss', 'MOSS', 'PLANTS', 'Living forms for urban rooms.', 'north.png', '#87bd68'],
+  ['frame', 'FRAME', 'ART', 'New voices on familiar walls.', 'soft-objects.png', '#ff7043'],
+  ['grain', 'GRAIN', 'WOODWORK', 'Natural material, clear function.', 'forma.png', '#c69462'],
+  ['habit', 'HABIT', 'HOMEWARE', 'Useful things worth keeping.', 'aera.png', '#8bb8c7'],
+  ['noon', 'NOON', 'LIGHTING', 'Daylight after dark.', 'glow.png', '#f6db54']
+];
+
+crowdStores.forEach(([key, name, category, line, banner, accent]) => {
+  stores[key] = {
+    name, category, line, accent, size: 'small', tone: 'dark',
+    banner: `assets/banners/${banner}`,
+    products: demoProducts(['EDITION 01', 'EDITION 02', 'EDITION 03'], ['290 PLN', '490 PLN', '690 PLN'])
+  };
+});
 
 function product(name, type, price, description, stem, shots) {
   return { name, type, price, description, images: shots.map((shot, i) => `assets/products/${stem}${i ? `-${shot}` : ''}.png`) };
