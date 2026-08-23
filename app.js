@@ -66,9 +66,8 @@ const crowdStores = [
 
 crowdStores.forEach(([key, name, category, line, banner, accent]) => {
   stores[key] = {
-    name, category, line, accent, size: 'small', tone: 'dark',
-    banner: `assets/banners/${banner}`,
-    products: demoProducts(['EDITION 01', 'EDITION 02', 'EDITION 03'], ['290 PLN', '490 PLN', '690 PLN'])
+    name, category, line, accent, size: 'small', tone: 'dark', placeholder: true,
+    banner: 'assets/banners/store-placeholder.png', products: []
   };
 });
 
@@ -103,6 +102,13 @@ function renderFloors() {
 
 function storeCard(key) {
   const store = stores[key];
+  if (store.placeholder) return `
+    <div class="store-card placeholder-store" aria-label="Przestrzeń dla przyszłej marki" style="--banner:url('${store.banner}')">
+      <div class="store-shade"></div>
+      <div class="store-meta"><span>NOWA PRZESTRZEŃ</span><span>01 POLE</span></div>
+      <div class="placeholder-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="store-enter">WKRÓTCE</div>
+    </div>`;
   return `
     <button class="store-card ${store.size}" data-store="${key}" aria-label="Wejdź do ${store.name}" style="--banner:url('${store.banner}');--accent:${store.accent}">
       <div class="store-shade"></div>
@@ -132,6 +138,7 @@ function setFloor(index, preservePosition = true) {
 
 function openStore(key) {
   const store = stores[key];
+  if (!store || store.placeholder) return;
   currentStore = key;
   $('#brandContent').innerHTML = `
     <section class="brand-hero" style="--hero:url('${store.banner}');--accent:${store.accent}">
@@ -218,10 +225,10 @@ function showSheet(type) {
     <div class="floor-map">${floors.map((floor, i) => `
       <button class="floor-map-card ${i === floorIndex ? 'current' : ''}" data-floor-jump="${i}">
         <span class="floor-map-number">${floor.number}</span>
-        <span class="floor-map-copy"><b>${floor.name}</b><small>${floor.stores.map(key => stores[key].name).join(' · ')}</small></span>
+        <span class="floor-map-copy"><b>${floor.name}</b><small>${floor.stores.filter(key => !stores[key].placeholder).map(key => stores[key].name).join(' · ')}</small></span>
         <span class="floor-map-arrow">${i === floorIndex ? 'TU JESTEŚ' : '→'}</span>
       </button>`).join('')}</div>`;
-  if (type === 'search') content.innerHTML = `<h2>Znajdź przestrzeń</h2><input id="searchInput" placeholder="Nazwa marki..." autocomplete="off"><div id="searchResults">${Object.entries(stores).map(([key, store]) => `<button class="sheet-row" data-store-result="${key}"><span>${store.name}</span><small>${store.category}</small></button>`).join('')}</div>`;
+  if (type === 'search') content.innerHTML = `<h2>Znajdź przestrzeń</h2><input id="searchInput" placeholder="Nazwa marki..." autocomplete="off"><div id="searchResults">${Object.entries(stores).filter(([, store]) => !store.placeholder).map(([key, store]) => `<button class="sheet-row" data-store-result="${key}"><span>${store.name}</span><small>${store.category}</small></button>`).join('')}</div>`;
   if (type === 'favorites') content.innerHTML = '<h2>Ulubione</h2><p>Zapisane przestrzenie i produkty pojawią się tutaj w kolejnym etapie.</p>';
   $('#sheet').classList.add('open');
   $('#sheet').setAttribute('aria-hidden', 'false');

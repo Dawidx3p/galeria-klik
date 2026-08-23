@@ -70,6 +70,14 @@ button { cursor: pointer; }
 .store-card::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--banner) center/cover no-repeat; transition: transform .8s ease; }
 .store-card:hover::before, .store-card:focus-visible::before { transform: scale(1.018); }
 .store-card::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); }
+.placeholder-store { cursor: default; color: rgba(255,255,255,.82); }
+.placeholder-store::before { filter: grayscale(.2) saturate(.55); transform: scale(1.01); }
+.placeholder-store:hover::before { transform: scale(1.01); }
+.placeholder-store::after { height: 1px; background: rgba(255,255,255,.32); }
+.placeholder-store .store-shade { background: linear-gradient(180deg,rgba(0,0,0,.14),transparent 45%,rgba(0,0,0,.46)); }
+.placeholder-store .store-enter { color: rgba(255,255,255,.7); }
+.placeholder-mark { position: absolute; left: 50%; top: 50%; display: flex; gap: 5px; transform: translate(-50%,-50%); }
+.placeholder-mark i { width: 5px; height: 5px; border: 1px solid rgba(255,255,255,.72); border-radius: 50%; }
 .store-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2), transparent 45%, rgba(0,0,0,.58)); }
 .store-meta { position: absolute; top: 14px; left: 15px; right: 15px; display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .05em; }
 .store-title { position: absolute; left: 15px; right: 15px; bottom: 46px; }
